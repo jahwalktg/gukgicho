@@ -649,14 +649,14 @@ function withJahwalPay(input, monthly) {
   m.earned = { type: "jahwal", amount: monthly }; delete m.noIncome; return i;
 }
 function renderJahwal() {
-  const D = state.D, W = D.jahwal.work_pay_2026, r = state.last, box = $("#jahwal");
+  const D = state.D, W = D.jahwal.work_pay_2026, W27 = (D.preview_2027 && D.preview_2027.work_pay) || null, r = state.last, box = $("#jahwal");
   const typeRows = JTYPES.map(([k, name]) => {
     const t = W.types[k], after = Math.round(t.monthly_standard * 0.7);
     let cell = `<td class="n muted">—</td><td class="muted small">가늠표를 먼저 만들면 우리 집에 적용해 보여요</td><td class="n muted">—</td>`;
     if (r) { const x = compute(withJahwalPay(state.input, t.monthly_standard), D); const s = x.benefits.saenggye, u = x.benefits.uiryo;
       const hand = x.income.actual + (s.eligible ? s.amount : 0);   // 손에 쥐는 합계 = 가구가 버는 돈(이 유형의 자활급여 포함)·받는 연금 등 + 생계급여 가늠 (2026-10-26 태균님: 생계 칸만 보면 근로유지형이 나아 보이는 오해를 막으려고)
       cell = `<td class="n"><b>${fmtMan(x.recognized)}</b></td><td class="small">생계 ${s.eligible ? `○ 약 ${fmtMan(s.amount)}` : "×"} · 의료 ${u.eligible ? "△" : "×"}${x.jahwal.special ? " · 🛟 자활급여특례" : ""}${x.jahwal.hope1 ? " · 💰 희망저축Ⅰ" : ""}</td><td class="n hand"><b>약 ${fmtMan(hand)}</b></td>`; }
-    return `<tr><td><b>${name}</b><div class="small muted">하루 ${t.hours}시간</div></td><td class="n">${fmtWon(t.daily)}</td><td class="n">${fmtWon(t.monthly_standard)}</td><td class="n">${fmtWon(after)}</td>${cell}</tr>`;
+    return `<tr><td><b>${name}</b><div class="small muted">하루 ${t.hours}시간</div></td><td class="n">${fmtWon(t.daily)}${W27 && W27.types[k] ? `<div class="small muted">2027년 ${fmtWon(W27.types[k].daily)}</div>` : ""}</td><td class="n">${fmtWon(t.monthly_standard)}${W27 && W27.types[k] ? `<div class="small muted">2027년 ${fmtWon(W27.types[k].monthly_standard)}</div>` : ""}</td><td class="n">${fmtWon(after)}</td>${cell}</tr>`;
   }).join("");
   const fit = r ? jahwalFit(r) : null;
   box.innerHTML = `<h2>국기초 속 자활 — 자활센터가 매일 만나는 쪽만</h2>
@@ -669,7 +669,7 @@ function renderJahwal() {
     : `<div class="card soft"><p>아직 가늠표가 없어요. <b>가늠해 보기</b>에서 우리 집을 먼저 가늠하면, 여기에 참여 자격(조건부·일반·차상위)과 자활근로 유형별 가늠이 떠요.</p><div class="btns"><button data-go="gate">가늠해 보기</button><button class="ghost" data-go="cases">가상 사례로 연습</button></div></div>`}
   <div class="sec"><div class="ico">💼</div><h3>자활근로 유형별 가늠 — 참여하면 소득이 어떻게 잡히나</h3></div>
   <div class="card"><div class="tbl"><table class="rc jt"><tr><th>유형</th><th class="n">일당 (2026)</th><th class="n">월 표준소득액</th><th class="n">30% 공제 뒤</th><th class="n">${r ? "우리 집 소득인정액" : ""}</th><th>${r ? "네 칸 가늠" : ""}</th><th class="n">${r ? "손에 쥐는 합계" : ""}</th></tr>${typeRows}</table></div>
-    <p class="small muted"><b>손에 쥐는 합계</b> = 이 유형으로 받는 자활급여를 포함해 집이 버는 돈·받는 연금 등 + 생계급여 가늠. 생계급여 칸만 보면 돈을 덜 버는 유형이 나아 보이지만, 합계로 보면 달라요(실비·주거·교육급여는 뺀 숫자). 월 표준소득액 = 일당 × 26일(자활사업안내 vi). 실비(교통비·식대)는 소득이 아니에요. 자활근로 소득은 30%를 빼고 보며(의료급여 기준에도 적용), 다른 공제가 더 유리하면 그 하나만 적용해요. 이미 자활근로 소득이 있는 집이면 그 금액을 바꿔 넣어 계산해요. 근거 ${refLink("자활사업안내 p.72")} · ${refLink("자활사업안내 p.157")}</p></div>
+    <p class="small muted"><b>손에 쥐는 합계</b> = 이 유형으로 받는 자활급여를 포함해 집이 버는 돈·받는 연금 등 + 생계급여 가늠. 생계급여 칸만 보면 돈을 덜 버는 유형이 나아 보이지만, 합계로 보면 달라요(실비·주거·교육급여는 뺀 숫자). 월 표준소득액 = 일당 × 26일(자활사업안내 vi). 작게 적은 2027년 금액은 「2027년 자활급여」 단가 확정 안내 값이고, 가늠 계산은 아직 2026년 기준이에요. 실비(교통비·식대)는 소득이 아니에요. 자활근로 소득은 30%를 빼고 보며(의료급여 기준에도 적용), 다른 공제가 더 유리하면 그 하나만 적용해요. 이미 자활근로 소득이 있는 집이면 그 금액을 바꿔 넣어 계산해요. 근거 ${refLink("자활사업안내 p.72")} · ${refLink("자활사업안내 p.157")}</p></div>
   <div class="sec"><div class="ico">🗺️</div><h3>참여 자격이 정해지는 길</h3></div>
   <div class="card flow">
     <div class="fl"><span class="fs">생계급여 수급(권)자</span><span class="fa">→</span><span class="fs">근로능력 있음</span><span class="fa">→</span><span class="fs on">조건부수급자</span><span class="muted small">자활사업 참여가 생계급여의 조건 ${refLink("자활사업안내 p.24")}</span></div>

@@ -338,6 +338,26 @@
         "5": 4031510,
         "6": 4564601
       }
+    },
+    "work_pay": {
+      "_source": "「2027년 자활급여」 단가 확정 안내(2026-12, 2027 자활사업 안내 반영 예정). 실비 4,000원 제외. 기술·자격자는 일당 +4,000원. 월 표준소득액 = 일당 × 26일",
+      "types": {
+        "market": {
+          "name": "시장진입형",
+          "daily": 64520,
+          "monthly_standard": 1677520
+        },
+        "social": {
+          "name": "사회서비스형",
+          "daily": 55980,
+          "monthly_standard": 1455480
+        },
+        "maintain": {
+          "name": "근로유지형",
+          "daily": 31200,
+          "monthly_standard": 811200
+        }
+      }
     }
   },
   "housing_rent_cap": {

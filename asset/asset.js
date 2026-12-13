@@ -467,7 +467,7 @@ function printSheet() {
 }
 
 // ---------- 시작 ----------
-Promise.all(["../data/2026.json?v=8", "../data/dict.json?v=6", "../data/asset_terms.json?v=1"].map((u) => fetch(u).then((r) => r.json()))).then(([D, dict, AT]) => {
+Promise.all(["../data/2026.json?v=9", "../data/dict.json?v=7", "../data/asset_terms.json?v=1"].map((u) => fetch(u).then((r) => r.json()))).then(([D, dict, AT]) => {
   state.D = D;
   // 쉬운 말: 가늠표 사전(easy·자활 용어) + 자산형성 사전(같은 말이면 자산형성 쪽)
   const jt = {}; (dict.jahwal || []).forEach((x) => { jt[x.t] = x.e; });
