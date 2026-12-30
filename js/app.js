@@ -103,7 +103,7 @@ function tableSVG() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="IBM Plex Sans KR, Malgun Gothic, sans-serif">
     <rect width="${W}" height="${H}" fill="#fff"/>
     <text x="28" y="40" font-size="24" font-weight="700" fill="#15223F">${state.D.year}년 기준 중위소득과 급여별 선정기준</text>
-    <text x="28" y="64" font-size="13" fill="#6B7280">월 소득인정액 기준(원) · 이 선 이하면 그 급여를 받을 수 있어요 · 보건복지부 고시 제2025-135호</text>
+    <text x="28" y="64" font-size="13" fill="#6B7280">월 소득인정액 기준(원) · 이 선 이하면 그 급여를 받을 수 있어요 · 보건복지부 고시 제2026-157호</text>
     <rect x="20" y="${top - 26}" width="${W - 40}" height="30" rx="8" fill="#F4F6FB"/>
     ${cols.map(([c], k) => `<text x="${xs[k] + (k === 0 ? 0 : cols[k][1] - 12)}" y="${top - 6}" font-size="13" font-weight="700" fill="${colors[k]}" text-anchor="${k === 0 ? "start" : "end"}">${c}</text>`).join("")}
     ${rows.map((r, i) => { const y = top + rowH * i + 28; const vals = [r.n + "인", won(r.median), won(r.saenggye), won(r.uiryo), won(r.jugeo), won(r.gyoyuk)];
@@ -129,7 +129,7 @@ function renderTable() {
         <div class="k-med"><div class="lab"><span id="k-nlab">${n}</span>인 가구 기준 중위소득</div><div class="num" id="k-med">${won(rows[n - 1].median)}원</div><div class="small muted">한 달, 100%</div></div>
         <div class="k-bars">${BARS.map(([name, k, c]) => `<div class="k-row"><div class="k-name" style="color:${c}">${name}</div><div class="k-bar"><i data-k="${k}" style="width:${(rows[n - 1][k] / maxV) * 100}%;background:${c}"></i></div><div class="k-amt" data-amt="${k}">${won(rows[n - 1][k])}원</div></div>`).join("")}</div>
       </div>
-      <div class="small muted" style="margin-top:8px">막대 길이는 7인 가구 기준 중위소득을 100으로 둔 것. 가구원이 늘면 기준 중위소득이 커지고 네 선도 같이 올라가요. 선 이하면 그 급여를 받을 수 있어요(${state.D.year}년 고시 제2025-135호).</div>
+      <div class="small muted" style="margin-top:8px">막대 길이는 7인 가구 기준 중위소득을 100으로 둔 것. 가구원이 늘면 기준 중위소득이 커지고 네 선도 같이 올라가요. 선 이하면 그 급여를 받을 수 있어요(${state.D.year}년 고시 제2026-157호).</div>
     </div>
     <div class="btns"><button id="k-png">🖼️ 전체 표(1~7인) 그림으로 저장</button>${mine ? `<button class="ghost" data-go="result">← 우리 집(${mine}인) 가늠표로</button>` : ""}</div>
     <div id="ksvg" hidden></div>`;
@@ -166,7 +166,7 @@ function householdTableHTML(r) {
     <table class="ktable"><tr><th>기준</th><th>금액(월)</th><th class="bar-td">내 소득인정액 위치 ▏</th><th>가늠</th></tr>
     ${rows.map(([name, v, color, k]) => `<tr><td style="color:${color};font-weight:700">${name}</td><td>${won(v)}원</td><td class="bar-td">${barHTML(v, color, k)}</td><td>${verdict(k)}</td></tr>`).join("")}</table>
     <p class="small muted" style="margin:6px 0 0">막대는 가구 기준 중위소득을 100으로 봤을 때 각 선의 길이, 검은 세로선이 우리 집 소득인정액 자리예요. <span class="ref" data-ref="guide2026:51">안내 p.51~52</span> · 전체 가구원 수 표는 위 「기준표」 탭.</p>
-    <div class="sec"><div class="ico">🧾</div><h3>${r.n}인 가구 기본 급여 내역 (2026 기준)</h3></div>
+    <div class="sec"><div class="ico">🧾</div><h3>${r.n}인 가구 기본 급여 내역 (${D.year} 기준)</h3></div>
     <div class="benefit-basics">
       <div class="bb"><div class="h">생계급여 — 최대 월</div><div class="big">${won(T.saenggye)}원</div>선정기준이 곧 최대액. 우리 집 가늠: <b>${r.benefits.saenggye.eligible ? won(r.benefits.saenggye.amount) + "원" : "대상 아님"}</b>(선 − 소득인정액)</div>
       <div class="bb"><div class="h">의료급여 — 병원비 본인부담</div>1종: 입원 없음 · 외래 의원 ${M.type1.clinic.toLocaleString()}원/병원 ${M.type1.hospital.toLocaleString()}원/상급 ${M.type1.tertiary.toLocaleString()}원 · 약국 ${M.type1.pharmacy}원<br>2종: 입원 ${M.type2.inpatient} · 외래 의원 ${M.type2.clinic.toLocaleString()}원/병원·상급 ${M.type2.hospital} · 약국 ${M.type2.pharmacy}원<div class="small muted">1종·2종은 근로능력 등으로 담당자가 정해요. 부양의무자 확인 필요.</div></div>
@@ -429,7 +429,7 @@ function renderResult() {
       <li>궁금한 것은 보건복지상담센터 <b>129</b>. 공식 모의계산은 <a href="https://www.bokjiro.go.kr" target="_blank" rel="noopener">복지로</a>에서도 할 수 있어요.</li>
       <li>이 가늠표를 인쇄해 담당자와 같이 보면서 어디가 다른지 확인해 보세요.</li>
     </ol>
-    <div class="tail"><b>이 결과로 신청·포기·이의 여부를 결정하지 마세요.</b> 실제 조사에서 확인되는 소득·재산·가구 정보는 여기 입력과 다를 수 있고, 여기서 다루지 않은 규정(가구특성별 지출비용, 재산 특례, 부양의무자 세부 판정 등)이 적용될 수 있어요. 반드시 시·군·구 담당자에게 확인하세요. 기준: ${D.year}년 국민기초생활보장 사업안내 · 고시 제2025-135호.</div>
+    <div class="tail"><b>이 결과로 신청·포기·이의 여부를 결정하지 마세요.</b> 실제 조사에서 확인되는 소득·재산·가구 정보는 여기 입력과 다를 수 있고, 여기서 다루지 않은 규정(가구특성별 지출비용, 재산 특례, 부양의무자 세부 판정 등)이 적용될 수 있어요. 반드시 시·군·구 담당자에게 확인하세요. 기준: 고시 제2026-157호(2027년 기준값) · 쪽수는 2026년 국민기초생활보장 사업안내.</div>
   </div>`;
   wrapTerms($("#sheet"));
 }
@@ -649,7 +649,7 @@ function withJahwalPay(input, monthly) {
   m.earned = { type: "jahwal", amount: monthly }; delete m.noIncome; return i;
 }
 function renderJahwal() {
-  const D = state.D, W = D.jahwal.work_pay_2026, W27 = (D.preview_2027 && D.preview_2027.work_pay) || null, r = state.last, box = $("#jahwal");
+  const D = state.D, W = D.jahwal.work_pay_2027, W27 = null, r = state.last, box = $("#jahwal");
   const typeRows = JTYPES.map(([k, name]) => {
     const t = W.types[k], after = Math.round(t.monthly_standard * 0.7);
     let cell = `<td class="n muted">—</td><td class="muted small">가늠표를 먼저 만들면 우리 집에 적용해 보여요</td><td class="n muted">—</td>`;
@@ -660,7 +660,7 @@ function renderJahwal() {
   }).join("");
   const fit = r ? jahwalFit(r) : null;
   box.innerHTML = `<h2>국기초 속 자활 — 자활센터가 매일 만나는 쪽만</h2>
-  <div class="notice soft">『국민기초생활보장 사업안내』 545쪽 가운데 자활센터 실무자가 매일 만나는 부분만 떼어 <b>참여 자격 → 자활근로 → 소득공제 → 특례 → 자산형성</b> 순서로 모았어요. 숫자와 쪽수는 『2026년 자활사업안내』 기준. 확정은 시·군·구 담당자가 해요.</div>
+  <div class="notice soft">『국민기초생활보장 사업안내』 545쪽 가운데 자활센터 실무자가 매일 만나는 부분만 떼어 <b>참여 자격 → 자활근로 → 소득공제 → 특례 → 자산형성</b> 순서로 모았어요. 숫자는 2027년 단가 확정 안내, 쪽수는 『2026년 자활사업안내』 기준. 확정은 시·군·구 담당자가 해요.</div>
   ${TIP}
   <div class="sec"><div class="ico">🧩</div><h3>우리 집, 자활에서 보면</h3></div>
   ${fit ? `<div class="card fit"><div class="fit-type">${esc(fit.type)}</div><p>${esc(fit.why)}</p><div class="small">근거 ${refLink(fit.ref)}</div>
@@ -668,8 +668,8 @@ function renderJahwal() {
       <div class="get info"><div class="i">🏦</div><div>${assetGet()}</div></div><div class="btns"><button class="ghost" data-go="result">← 가늠표로</button><button class="ghost" data-go="change">🎛️ 자활소득이 늘면? (움직여 보기)</button></div></div>`
     : `<div class="card soft"><p>아직 가늠표가 없어요. <b>가늠해 보기</b>에서 우리 집을 먼저 가늠하면, 여기에 참여 자격(조건부·일반·차상위)과 자활근로 유형별 가늠이 떠요.</p><div class="btns"><button data-go="gate">가늠해 보기</button><button class="ghost" data-go="cases">가상 사례로 연습</button></div></div>`}
   <div class="sec"><div class="ico">💼</div><h3>자활근로 유형별 가늠 — 참여하면 소득이 어떻게 잡히나</h3></div>
-  <div class="card"><div class="tbl"><table class="rc jt"><tr><th>유형</th><th class="n">일당 (2026)</th><th class="n">월 표준소득액</th><th class="n">30% 공제 뒤</th><th class="n">${r ? "우리 집 소득인정액" : ""}</th><th>${r ? "네 칸 가늠" : ""}</th><th class="n">${r ? "손에 쥐는 합계" : ""}</th></tr>${typeRows}</table></div>
-    <p class="small muted"><b>손에 쥐는 합계</b> = 이 유형으로 받는 자활급여를 포함해 집이 버는 돈·받는 연금 등 + 생계급여 가늠. 생계급여 칸만 보면 돈을 덜 버는 유형이 나아 보이지만, 합계로 보면 달라요(실비·주거·교육급여는 뺀 숫자). 월 표준소득액 = 일당 × 26일(자활사업안내 vi). 작게 적은 2027년 금액은 「2027년 자활급여」 단가 확정 안내 값이고, 가늠 계산은 아직 2026년 기준이에요. 실비(교통비·식대)는 소득이 아니에요. 자활근로 소득은 30%를 빼고 보며(의료급여 기준에도 적용), 다른 공제가 더 유리하면 그 하나만 적용해요. 이미 자활근로 소득이 있는 집이면 그 금액을 바꿔 넣어 계산해요. 근거 ${refLink("자활사업안내 p.72")} · ${refLink("자활사업안내 p.157")}</p></div>
+  <div class="card"><div class="tbl"><table class="rc jt"><tr><th>유형</th><th class="n">일당 (${D.year})</th><th class="n">월 표준소득액</th><th class="n">30% 공제 뒤</th><th class="n">${r ? "우리 집 소득인정액" : ""}</th><th>${r ? "네 칸 가늠" : ""}</th><th class="n">${r ? "손에 쥐는 합계" : ""}</th></tr>${typeRows}</table></div>
+    <p class="small muted"><b>손에 쥐는 합계</b> = 이 유형으로 받는 자활급여를 포함해 집이 버는 돈·받는 연금 등 + 생계급여 가늠. 생계급여 칸만 보면 돈을 덜 버는 유형이 나아 보이지만, 합계로 보면 달라요(실비·주거·교육급여는 뺀 숫자). 월 표준소득액 = 일당 × 26일(자활사업안내 vi). 일당·월 표준소득액은 「2027년 자활급여」 단가 확정 안내 값이에요. 실비(교통비·식대)는 소득이 아니에요. 자활근로 소득은 30%를 빼고 보며(의료급여 기준에도 적용), 다른 공제가 더 유리하면 그 하나만 적용해요. 이미 자활근로 소득이 있는 집이면 그 금액을 바꿔 넣어 계산해요. 근거 ${refLink("자활사업안내 p.72")} · ${refLink("자활사업안내 p.157")}</p></div>
   <div class="sec"><div class="ico">🗺️</div><h3>참여 자격이 정해지는 길</h3></div>
   <div class="card flow">
     <div class="fl"><span class="fs">생계급여 수급(권)자</span><span class="fa">→</span><span class="fs">근로능력 있음</span><span class="fa">→</span><span class="fs on">조건부수급자</span><span class="muted small">자활사업 참여가 생계급여의 조건 ${refLink("자활사업안내 p.24")}</span></div>
@@ -708,7 +708,7 @@ function renderHeroArt() {
   requestAnimationFrame(() => $$("#hero-art .ha-bar i").forEach((i) => (i.style.width = i.dataset.w + "%")));
 }
 // ---------- 시작 ----------
-Promise.all([fetch("data/2026.json").then((r) => r.json()), fetch("data/dict.json").then((r) => r.json()), fetch("data/cases.json").then((r) => r.json()).catch(() => ({ cases: [] }))]).then(([D, dict, cases]) => {
+Promise.all([fetch("data/2027.json").then((r) => r.json()), fetch("data/dict.json").then((r) => r.json()), fetch("data/cases.json").then((r) => r.json()).catch(() => ({ cases: [] }))]).then(([D, dict, cases]) => {
   state.D = D; state.EASY = dict.easy || {}; state.JT = dict.jahwal || []; state.CASES = cases.cases || [];
   for (const t of state.JT) if (!state.EASY[t.t]) state.EASY[t.t] = t.e;
   renderHeroArt();
